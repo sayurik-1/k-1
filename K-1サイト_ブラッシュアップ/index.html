@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-1ENTERPRISE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: #1e2333; background: #f0f2f7;
+  line-height: 1.7; -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+/* ===== DESIGN TOKENS ===== */
+:root {
+  --blue:       #1a4fcc;
+  --blue-dark:  #1238a0;
+  --blue-light: #2b72f5;
+  --text:       #1e2333;
+  --text-mid:   #4a5568;
+  --text-light: #9aa3b4;
+  --border:     #e4e8f0;
+  --bg:         #f0f2f7;
+  --white:      #ffffff;
+  --r-sm:  8px;
+  --r-md:  12px;
+  --r-lg:  16px;
+  --r-xl:  20px;
+  --sh-xs: 0 1px 4px rgba(0,0,0,0.05);
+  --sh-sm: 0 2px 12px rgba(0,0,0,0.07);
+  --sh-md: 0 4px 24px rgba(0,0,0,0.09);
+  --sh-blue: 0 6px 28px rgba(26,79,204,0.18);
+  --page-px:    56px;
+  --section-gap: 72px;
+}
+
+/* ===== HEADER ===== */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  height: 64px;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--page-px);
+}
+.header-logo-img { height: 28px; width: auto; display: block; }
+.header-nav { display: flex; align-items: center; gap: 32px; }
+.header-nav a {
+  font-size: 13px; font-weight: 500; color: #3a4260;
+  letter-spacing: 0.03em; transition: color .2s; position: relative;
+}
+.header-nav a::after {
+  content: ''; position: absolute; left: 0; bottom: -2px;
+  width: 0; height: 2px; background: var(--blue); transition: width .25s ease;
+}
+.header-nav a:hover { color: var(--blue); }
+.header-nav a:hover::after { width: 100%; }
+.header-nav .nav-active { color: var(--blue); font-weight: 700; }
+.header-nav .nav-active::after { width: 100%; }
+.header-menu-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--blue); border: none;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4.5px;
+  flex-shrink: 0; transition: background .2s;
+}
+.header-menu-btn:hover { background: var(--blue-dark); }
+.header-menu-btn span { display: block; width: 16px; height: 1.5px; background: #fff; border-radius: 2px; }
+
+/* ===== HERO ===== */
+.hero {
+  margin-top: 64px; position: relative;
+  height: 520px; overflow: hidden; background: #07173a;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('img/hero.jpg') center/cover no-repeat;
+  opacity: 0.52;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, rgba(7,20,58,0.84) 0%, rgba(7,20,58,0.46) 55%, transparent 85%);
+}
+.hero-content { position: relative; z-index: 2; padding: 76px var(--page-px) 0; }
+.hero-content h1 {
+  font-family: 'Montserrat', sans-serif; font-weight: 900;
+  font-size: clamp(36px, 4.5vw, 58px); line-height: 1.1;
+  color: #fff; letter-spacing: -0.02em;
+}
+.hero-sub {
+  margin-top: 24px; color: rgba(255,255,255,0.82);
+  font-size: 14px; line-height: 2.1;
+}
+
+/* ===== QUICK LINKS ===== */
+.quick-links {
+  position: relative; z-index: 10;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin: -40px var(--page-px) 0;
+}
+.ql-card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 20px 24px;
+  display: flex; align-items: center; gap: 16px;
+  box-shadow: var(--sh-md); transition: transform .22s, box-shadow .22s;
+}
+.ql-card:hover { transform: translateY(-4px); box-shadow: var(--sh-blue); }
+.ql-icon {
+  flex-shrink: 0; width: 44px; height: 44px;
+  background: #eef2fd; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.ql-icon svg { width: 26px; height: 26px; }
+.ql-text { flex: 1; }
+.ql-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; color: var(--blue); }
+.ql-sub { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+.ql-arrow { font-size: 15px; color: var(--text-light); }
+
+/* ===== SECTIONS ===== */
+.sec { padding: var(--section-gap) var(--page-px); }
+.sec.sec-tight-top  { padding-top: 20px; }
+
+/* ===== PILL BUTTON ===== */
+.btn-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid #c8cedf; border-radius: 999px;
+  padding: 9px 24px; font-size: 13px; font-weight: 500;
+  color: var(--text); background: transparent; transition: all .2s;
+}
+.btn-pill:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+/* ===== WHITE CARD BASE ===== */
+.white-card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: var(--r-xl); box-shadow: var(--sh-sm);
+}
+
+/* ===== RECRUIT ===== */
+.recruit-card {
+  padding: 32px;
+  display: grid; grid-template-columns: 200px 1fr;
+  gap: 32px; align-items: start;
+}
+.recruit-left h2 {
+  font-family: 'Montserrat', sans-serif; font-weight: 900;
+  font-size: 32px; color: var(--blue); margin-bottom: 14px;
+}
+.recruit-left p { font-size: 13.5px; color: var(--text-mid); line-height: 2; margin-bottom: 22px; }
+.recruit-right {
+  display: grid; grid-template-columns: 1.65fr 1fr 1fr 1fr;
+  gap: 14px; align-items: start;
+}
+.recruit-main-img {
+  aspect-ratio: 4/3; border-radius: var(--r-md);
+  background: #b8cfe8 url('img/recruit-main.jpg') center/cover; overflow: hidden;
+}
+.recruit-sub-card { display: flex; flex-direction: column; }
+.recruit-sub-img {
+  aspect-ratio: 4/3; border-radius: var(--r-sm);
+  background: #b8cfe8 center/cover; overflow: hidden;
+}
+.recruit-sub-img.img-mid   { background-image: url('img/recruit-mid.jpg'); }
+.recruit-sub-img.img-new   { background-image: url('img/recruit-new.jpg'); }
+.recruit-sub-img.img-inter { background-image: url('img/recruit-interview.jpg'); }
+.rsub-info { padding: 10px 2px 0; }
+.rsub-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12.5px; color: var(--text); }
+.rsub-sub { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+.rsub-link {
+  display: flex; align-items: center; gap: 6px; font-size: 12px;
+  color: var(--text-mid); margin-top: 8px; padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== COMPANY / SERVICE ===== */
+.cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.cs-card {
+  overflow: hidden; background: #fff;
+  display: grid; grid-template-columns: 1fr 1fr;
+  transition: box-shadow .2s;
+}
+.cs-card:hover { box-shadow: var(--sh-md); }
+.cs-card-body {
+  padding: 32px 28px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.cs-card-body h2 {
+  font-family: 'Montserrat', sans-serif; font-weight: 900;
+  font-size: 28px; color: var(--blue); margin-bottom: 12px;
+}
+.cs-card-body p { font-size: 13px; color: var(--text-mid); line-height: 2; margin-bottom: 20px; }
+.cs-card-img { background: #b8cfe8 center/cover; min-height: 200px; }
+.cs-card-img.img-company { background-image: url('img/company.jpg'); }
+.cs-card-img.img-service  { background-image: url('img/service.jpg'); }
+
+/* ===== SOCIAL BANNER ===== */
+.social-banner {
+  margin: 0 var(--page-px); border-radius: var(--r-xl);
+  overflow: hidden; position: relative; padding: 40px 52px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  background:
+    linear-gradient(to right, rgba(12,35,90,0.82) 0%, rgba(18,55,35,0.70) 100%),
+    url('img/social.jpg') center/cover no-repeat;
+  box-shadow: var(--sh-md);
+}
+.social-inner { flex: 1; }
+.social-inner h2 {
+  font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 22px;
+  color: #fff; display: flex; align-items: baseline; gap: 12px;
+}
+.social-inner h2 span {
+  font-size: 14px; font-weight: 400;
+  color: rgba(255,255,255,0.8); font-family: 'Noto Sans JP', sans-serif;
+}
+.social-inner p { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.8); }
+.btn-white-outline {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(255,255,255,0.55); border-radius: 999px;
+  padding: 10px 26px; font-size: 13px; font-weight: 500;
+  color: #fff; background: rgba(255,255,255,0.1); transition: background .2s;
+}
+.btn-white-outline:hover { background: rgba(255,255,255,0.22); }
+
+/* ===== BLOG / PICKUP ===== */
+.bp-section { padding: var(--section-gap) var(--page-px); }
+.bp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.bp-block { padding: 28px; }
+.bp-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.bp-head-title { display: flex; align-items: baseline; gap: 10px; }
+.bp-head-title h2 {
+  font-family: 'Montserrat', sans-serif; font-weight: 900;
+  font-size: 26px; color: var(--blue);
+}
+.bp-head-title span { font-size: 12px; color: var(--text-light); }
+.btn-list {
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 6px 18px; font-size: 12px;
+  background: transparent; color: var(--text-mid); transition: all .2s;
+}
+.btn-list:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.bp-card {
+  cursor: pointer; border-radius: var(--r-md);
+  overflow: hidden; background: #fff;
+  border: 1px solid var(--border); box-shadow: var(--sh-xs);
+  transition: transform .2s, box-shadow .2s;
+}
+.bp-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+.bp-card-img { aspect-ratio: 4/3; background: #b8cfe8 center/cover; overflow: hidden; }
+.bp-card-img.bc1 { background-image: url('img/blog1.jpg'); }
+.bp-card-img.bc2 { background-image: url('img/blog2.jpg'); }
+.bp-card-img.bc3 { background-image: url('img/blog3.jpg'); }
+.bp-card-img.pi1 { background-image: url('img/pickup1.jpg'); }
+.bp-card-img.pi2 { background-image: url('img/pickup2.jpg'); }
+.bp-card-img.pi3 { background-image: url('img/pickup3.jpg'); }
+.bp-card-body { padding: 12px 13px 14px; }
+.bp-card-date { font-size: 11px; color: var(--blue); font-weight: 600; }
+.bp-card-tag  { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+.bp-card-title { font-size: 12.5px; font-weight: 700; line-height: 1.65; color: var(--text); margin-top: 4px; }
+
+/* ===== OFFICE ===== */
+.office-sec { padding: 0 var(--page-px) var(--section-gap); }
+.office-box { padding: 28px; }
+.office-head { display: flex; align-items: flex-end; gap: 24px; margin-bottom: 24px; }
+.office-head-title { display: flex; flex-direction: column; gap: 2px; }
+.office-head-title h2 {
+  font-family: 'Montserrat', sans-serif; font-weight: 900;
+  font-size: 30px; color: var(--blue);
+}
+.office-head-title span { font-size: 11px; color: var(--text-light); }
+.office-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.office-img {
+  aspect-ratio: 32/9; border-radius: var(--r-md);
+  overflow: hidden; background: #b8cfe8 center/cover;
+}
+.office-img:nth-child(1) { background-image: url('img/office1.jpg'); }
+.office-img:nth-child(2) { background-image: url('img/office2.jpg'); }
+
+/* ===== CONTACT BANNER ===== */
+.contact-banner {
+  background: linear-gradient(120deg, #1238a0 0%, #1d5fd8 50%, #3d8ff5 100%);
+  padding: 60px 40px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 40px; flex-wrap: wrap; position: relative; overflow: hidden;
+}
+.contact-banner::before,
+.contact-banner::after {
+  content: ''; position: absolute; width: 320px; height: 320px;
+  border: 1.5px solid rgba(255,255,255,0.07); border-radius: 32px; transform: rotate(45deg);
+}
+.contact-banner::before { left: -100px; top: -100px; }
+.contact-banner::after  { right: -100px; bottom: -100px; }
+.contact-text { text-align: center; position: relative; z-index: 1; }
+.contact-text h2 {
+  font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 36px; color: #fff;
+}
+.contact-text p { font-size: 15px; color: rgba(255,255,255,0.85); margin-top: 6px; }
+.btn-contact {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 2px solid rgba(255,255,255,0.65); border-radius: 999px;
+  padding: 15px 40px; font-size: 14px; font-weight: 700;
+  color: #fff; background: rgba(255,255,255,0.13);
+  white-space: nowrap; transition: background .2s;
+}
+.btn-contact:hover { background: rgba(255,255,255,0.26); }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: #0c1326; color: rgba(255,255,255,0.6);
+  padding: 60px var(--page-px) 32px;
+}
+.footer-grid { display: grid; grid-template-columns: 1.8fr repeat(5, 1fr); gap: 32px; }
+.footer-logo-text {
+  font-family: 'Montserrat', sans-serif; font-weight: 800;
+  font-size: 17px; color: #fff; letter-spacing: 0.02em; margin-bottom: 18px;
+}
+.footer-addr { font-size: 12px; line-height: 2.1; color: rgba(255,255,255,0.45); }
+.footer-sns { display: flex; gap: 10px; margin-top: 20px; }
+.footer-sns-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: #fff; transition: background .2s;
+}
+.footer-sns-btn:hover { background: rgba(255,255,255,0.22); }
+.footer-col h4 {
+  font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,0.9);
+  margin-bottom: 14px; letter-spacing: 0.03em;
+}
+.footer-col a {
+  display: block; font-size: 12px; color: rgba(255,255,255,0.45);
+  margin-bottom: 10px; transition: color .2s;
+}
+.footer-col a:hover { color: rgba(255,255,255,0.88); }
+.footer-bottom {
+  margin-top: 48px; padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom-links { display: flex; gap: 24px; }
+.footer-bottom-links a { font-size: 11px; color: rgba(255,255,255,0.35); }
+.footer-copy { font-size: 11px; color: rgba(255,255,255,0.28); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  :root { --page-px: 32px; --section-gap: 60px; }
+}
+@media (max-width: 900px) {
+  :root { --page-px: 20px; --section-gap: 48px; }
+  .header-nav { display: none; }
+  .hero { height: auto; min-height: 55vw; }
+  .hero-content { padding: 40px 20px 56px; }
+  .quick-links { grid-template-columns: 1fr; margin: -24px 20px 0; gap: 10px; }
+  /* SP画像: 4:3固定 */
+  .recruit-main-img,
+  .recruit-sub-img,
+  .cs-card-img,
+  .bp-card-img,
+  .office-img { aspect-ratio: 4/3 !important; }
+  .recruit-card { grid-template-columns: 1fr; gap: 20px; }
+  .recruit-right { grid-template-columns: repeat(3, 1fr); }
+  .recruit-main-img { display: none; }
+  .cs-grid { grid-template-columns: 1fr; }
+  .cs-card { grid-template-columns: 1fr; }
+  .cs-card-img { min-height: unset; }
+  .social-banner { margin: 0 20px; flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+  .bp-grid { grid-template-columns: 1fr; gap: 20px; }
+  .bp-block { padding: 20px; }
+  .office-box { padding: 20px; }
+  .card-grid { grid-template-columns: 1fr 1fr; }
+  .office-grid { grid-template-columns: 1fr; }
+  .contact-banner { padding: 44px 24px; flex-direction: column; gap: 24px; }
+  .footer { padding: 44px 20px 28px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 480px) {
+  .card-grid { grid-template-columns: 1fr; }
+  .recruit-right { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <a href="#"><img src="logo.png" alt="K-1ENTERPRISE" class="header-logo-img"></a>
+  <nav class="header-nav">
+    <a href="#" class="nav-active">Recruit</a>
+    <a href="#">Recruit</a>
+    <a href="#">Company</a>
+    <a href="#">Service</a>
+    <a href="#">Blog</a>
+    <a href="#">Contact</a>
+  </nav>
+  <button class="header-menu-btn" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Offensive<br>Spirit<br>Imagine<br>Communication</h1>
+    <p class="hero-sub">コミュニケーションを通じて、<br>新たな価値を創造する。</p>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<div class="quick-links">
+  <a class="ql-card" href="#">
+    <div class="ql-icon">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="14" cy="8.5" r="5" stroke="#1a4fcc" stroke-width="1.9"/>
+        <path d="M3.5 26c0-5.799 4.701-10.5 10.5-10.5S24.5 20.201 24.5 26" stroke="#1a4fcc" stroke-width="1.9" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="ql-text">
+      <div class="ql-title">Recruit</div>
+      <div class="ql-sub">採用情報</div>
+    </div>
+    <span class="ql-arrow">→</span>
+  </a>
+  <a class="ql-card" href="#">
+    <div class="ql-icon">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="5" width="15" height="21" rx="1.2" stroke="#1a4fcc" stroke-width="1.9"/>
+        <rect x="5.5" y="8.5"  width="4" height="3" rx="0.6" stroke="#1a4fcc" stroke-width="1.5"/>
+        <rect x="5.5" y="14"   width="4" height="3" rx="0.6" stroke="#1a4fcc" stroke-width="1.5"/>
+        <rect x="11.5" y="8.5" width="4" height="3" rx="0.6" stroke="#1a4fcc" stroke-width="1.5"/>
+        <rect x="11.5" y="14"  width="4" height="3" rx="0.6" stroke="#1a4fcc" stroke-width="1.5"/>
+        <rect x="8.5" y="20" width="4" height="6" rx="0.6" stroke="#1a4fcc" stroke-width="1.5"/>
+        <rect x="18" y="11" width="8" height="15" rx="1.2" stroke="#1a4fcc" stroke-width="1.9"/>
+        <rect x="19.5" y="13.5" width="4" height="3" rx="0.6" stroke="#1a4fcc" stroke-width="1.5"/>
+        <rect x="19.5" y="19"   width="4" height="3" rx="0.6" stroke="#1a4fcc" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="ql-text">
+      <div class="ql-title">Company</div>
+      <div class="ql-sub">会社情報</div>
+    </div>
+    <span class="ql-arrow">→</span>
+  </a>
+  <a class="ql-card" href="#">
+    <div class="ql-icon">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 14 L25 4 L19 24 L14 16 Z" stroke="#1a4fcc" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+        <line x1="14" y1="16" x2="25" y2="4" stroke="#1a4fcc" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M14 16 L16.5 22" stroke="#1a4fcc" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="ql-text">
+      <div class="ql-title">Service</div>
+      <div class="ql-sub">事業内容</div>
+    </div>
+    <span class="ql-arrow">→</span>
+  </a>
+</div>
+
+<!-- RECRUIT -->
+<section class="sec">
+  <div class="white-card recruit-card">
+    <div class="recruit-left">
+      <h2>Recruit</h2>
+      <p>人と組織の可能性を信じ、<br>ともに未来をつくる仲間を<br>募集しています。</p>
+      <button class="btn-pill">詳しく見る &nbsp;→</button>
+    </div>
+    <div class="recruit-right">
+      <div class="recruit-main-img"></div>
+      <div class="recruit-sub-card">
+        <div class="recruit-sub-img img-mid"></div>
+        <div class="rsub-info">
+          <div class="rsub-title">Mid Career</div>
+          <div class="rsub-sub">中途採用</div>
+          <a href="#" class="rsub-link">詳細 →</a>
+        </div>
+      </div>
+      <div class="recruit-sub-card">
+        <div class="recruit-sub-img img-new"></div>
+        <div class="rsub-info">
+          <div class="rsub-title">New Graduates</div>
+          <div class="rsub-sub">新卒採用</div>
+          <a href="#" class="rsub-link">詳細 →</a>
+        </div>
+      </div>
+      <div class="recruit-sub-card">
+        <div class="recruit-sub-img img-inter"></div>
+        <div class="rsub-info">
+          <div class="rsub-title">Interview</div>
+          <div class="rsub-sub">社員インタビュー</div>
+          <a href="#" class="rsub-link">詳細 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY / SERVICE -->
+<section class="sec sec-tight-top">
+  <div class="cs-grid">
+    <div class="white-card cs-card">
+      <div class="cs-card-body">
+        <h2>Company</h2>
+        <p>企業理念や会社概要、<br>沿革などをご紹介します。</p>
+        <button class="btn-pill">詳しく見る &nbsp;→</button>
+      </div>
+      <div class="cs-card-img img-company"></div>
+    </div>
+    <div class="white-card cs-card">
+      <div class="cs-card-body">
+        <h2>Service</h2>
+        <p>コミュニケーションを起点に、<br>多様な課題解決を支援する<br>事業を展開しています。</p>
+        <button class="btn-pill">詳しく見る &nbsp;→</button>
+      </div>
+      <div class="cs-card-img img-service"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL CONTRIBUTIONS -->
+<div class="social-banner">
+  <div class="social-inner">
+    <h2>Social Contributions <span>社会貢献活動</span></h2>
+    <p>よりよい社会の実現に向けて、さまざまな取り組みを行っています。</p>
+  </div>
+  <button class="btn-white-outline">詳しく見る &nbsp;→</button>
+</div>
+
+<!-- BLOG / PICKUP -->
+<div class="bp-section">
+  <div class="bp-grid">
+    <div class="white-card bp-block">
+      <div class="bp-head">
+        <div class="bp-head-title">
+          <h2>Blog</h2>
+          <span>ブログ</span>
+        </div>
+        <button class="btn-list">一覧を見る</button>
+      </div>
+      <div class="card-grid">
+        <div class="bp-card">
+          <div class="bp-card-img bc1"></div>
+          <div class="bp-card-body">
+            <p class="bp-card-date">2026.05.10</p>
+            <p class="bp-card-title">K-1ENTERPRISEの新オフィスをご紹介します</p>
+            <p class="bp-card-tag">#オフィス</p>
+          </div>
+        </div>
+        <div class="bp-card">
+          <div class="bp-card-img bc2"></div>
+          <div class="bp-card-body">
+            <p class="bp-card-date">2026.05.02</p>
+            <p class="bp-card-title">社員研修を実施しました</p>
+            <p class="bp-card-tag">#教育・研修</p>
+          </div>
+        </div>
+        <div class="bp-card">
+          <div class="bp-card-img bc3"></div>
+          <div class="bp-card-body">
+            <p class="bp-card-date">2026.04.24</p>
+            <p class="bp-card-title">新入社員歓迎会を開催しました</p>
+            <p class="bp-card-tag">#イベント</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="white-card bp-block">
+      <div class="bp-head">
+        <div class="bp-head-title">
+          <h2>Pickup</h2>
+          <span>ピックアップ</span>
+        </div>
+        <button class="btn-list">一覧を見る</button>
+      </div>
+      <div class="card-grid">
+        <div class="bp-card">
+          <div class="bp-card-img pi1"></div>
+          <div class="bp-card-body">
+            <p class="bp-card-date">SERVICE</p>
+            <p class="bp-card-title">デジタルマーケティング支援サービス</p>
+          </div>
+        </div>
+        <div class="bp-card">
+          <div class="bp-card-img pi2"></div>
+          <div class="bp-card-body">
+            <p class="bp-card-date">BRAND</p>
+            <p class="bp-card-title">K-1ENTERPRISEブランドメッセージ</p>
+          </div>
+        </div>
+        <div class="bp-card">
+          <div class="bp-card-img pi3"></div>
+          <div class="bp-card-body">
+            <p class="bp-card-date">NEWS</p>
+            <p class="bp-card-title">採用サイトをリニューアルしました</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OFFICE -->
+<section class="office-sec">
+  <div class="white-card office-box">
+    <div class="office-head">
+      <div class="office-head-title">
+        <h2>Office</h2>
+        <span>オフィス紹介</span>
+      </div>
+      <button class="btn-pill">詳しく見る &nbsp;→</button>
+    </div>
+    <div class="office-grid">
+      <div class="office-img"></div>
+      <div class="office-img"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT BANNER -->
+<div class="contact-banner">
+  <div class="contact-text">
+    <h2>Contact Us</h2>
+    <p>お気軽にお問い合わせください</p>
+  </div>
+  <button class="btn-contact">お問い合わせ &nbsp;→</button>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-text">K-1ENTERPRISE</div>
+      <p class="footer-addr">〒150-0001 東京都渋谷区神宮前1-2-3<br>TEL. 03-1234-5678</p>
+      <div class="footer-sns">
+        <button class="footer-sns-btn">f</button>
+        <button class="footer-sns-btn">𝕏</button>
+        <button class="footer-sns-btn">◎</button>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Recruit</h4>
+      <a href="#">採用情報</a>
+      <a href="#">中途採用</a>
+      <a href="#">新卒採用</a>
+      <a href="#">社員インタビュー</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">会社情報</a>
+      <a href="#">企業理念</a>
+      <a href="#">会社概要</a>
+      <a href="#">アクセス</a>
+    </div>
+    <div class="footer-col">
+      <h4>Service</h4>
+      <a href="#">事業内容</a>
+      <a href="#">サービス一覧</a>
+    </div>
+    <div class="footer-col">
+      <h4>Blog</h4>
+      <a href="#">ブログ一覧</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="#">お問い合わせ</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-links">
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">サイトマップ</a>
+    </div>
+    <span class="footer-copy">© K-1ENTERPRISE Inc. All Rights Reserved.</span>
+  </div>
+</footer>
+
+</body>
+</html>
